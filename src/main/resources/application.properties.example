@@ -1,0 +1,7 @@
+spring.application.name=todo-list-api
+
+# JWT Configuration
+# secret should be at least a 32 byte string consisting of letters and numbers
+# expiration should be an integer representing how long the authentication should last for in milliseconds
+jwt.secret=
+jwt.expiration=
