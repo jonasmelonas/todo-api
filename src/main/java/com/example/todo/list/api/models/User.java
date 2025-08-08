@@ -1,8 +1,13 @@
 package com.example.todo.list.api.models;
 
+import java.util.List;
+import java.util.Set;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Table(name = "users")
@@ -18,6 +23,9 @@ public class User {
 
     @Column(nullable = false)
     private String password;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Todo> todos;
 
     public User() {}
 
@@ -41,6 +49,8 @@ public class User {
 
     public String getPassword() { return this.password; }
     public void setPassword(String password) { this.password = password; }
+
+    public List<Todo> getTodos() { return this.todos; }
     
 
 }
